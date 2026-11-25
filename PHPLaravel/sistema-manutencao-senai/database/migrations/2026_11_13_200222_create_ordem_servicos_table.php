@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -13,15 +14,15 @@ return new class extends Migration
     {
         Schema::create('ordem_servicos', function (Blueprint $table) {
             $table->id();
-            $table->string("codigo");
+            $table->string("codigo")->unique();
             $table->string("titulo");
-            $table->int("equipamento_id");
+            $table->foreignId("equipamento_id")->constrained('equipamentos')->restrictOnDelete();
             $table->string("tipo");
             $table->string("prioridade");
             $table->string("status");
-            $table->string("tecnico");
-            $table->dataTime("data_abertura");
-            $table->dataTime("prazo_limite");
+            $table->string("tecnico")->nullable();
+            $table->dateTime("data_abertura");
+            $table->dateTime("prazo_limite")->nullable();
             $table->timestamps();
         });
     }
